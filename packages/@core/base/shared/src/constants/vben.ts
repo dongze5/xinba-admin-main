@@ -11,8 +11,7 @@ export const VBEN_DOC_URL = 'https://doc.vben.pro';
 /**
  * @zh_CN Vben Logo
  */
-export const VBEN_LOGO_URL =
-  'https://xinbaai-1254149996.cos.ap-guangzhou.myqcloud.com/2026/03/15/4b7e93a72bf04805ae59985cc0845ef1.png';
+export const VBEN_LOGO_URL = '/favicon.ico';
 
 /**
  * @zh_CN Vben Admin 首页地址

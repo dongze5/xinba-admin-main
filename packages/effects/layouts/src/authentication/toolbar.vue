@@ -32,6 +32,7 @@ const showTheme = computed(() => props.toolbarList.includes('theme'));
 
 <template>
   <div
+    v-if="false"
     :class="{
       'bg-accent rounded-3xl px-3 py-1': toolbarList.length > 1,
     }"

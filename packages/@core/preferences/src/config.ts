@@ -42,7 +42,7 @@ const defaultPreferences: Preferences = {
   },
   copyright: {
     companyName: '欣叭智能',
-    companySiteLink: 'https://gitee.com/ageerle/xinba-ai',
+    companySiteLink: 'https://www.xinbatech.com/#/home',
     date: '2026',
     enable: true,
     icp: '',
@@ -65,7 +65,7 @@ const defaultPreferences: Preferences = {
   logo: {
     enable: true,
     fit: 'contain',
-    source: 'https://xinbaai-1254149996.cos.ap-guangzhou.myqcloud.com/2026/03/15/4b7e93a72bf04805ae59985cc0845ef1.png',
+    source: '/favicon.ico',
   },
   navigation: {
     accordion: true,

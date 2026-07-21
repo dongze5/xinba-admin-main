@@ -56,6 +56,7 @@ export const localMenuList: RouteRecordStringComponent[] = [
         path: '/workspace',
         component: '/dashboard/workspace/index',
         meta: {
+          hideInMenu: true,
           icon: 'icon-park-outline:workbench',
           title: 'page.dashboard.workspace',
         },

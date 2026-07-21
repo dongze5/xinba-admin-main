@@ -9,7 +9,7 @@ import { AuthenticationCodeLogin, z } from '@vben/common-ui';
 import { DEFAULT_TENANT_ID } from '@vben/constants';
 import { $t } from '@vben/locales';
 
-import { Alert, message } from 'ant-design-vue';
+import { message } from 'ant-design-vue';
 
 import { tenantList } from '#/api';
 import { sendSmsCode } from '#/api/core/captcha';
@@ -128,12 +128,6 @@ async function handleLogin(values: LoginCodeParams) {
 
 <template>
   <div>
-    <Alert
-      class="mb-4"
-      how-icon
-      message="测试手机号: 15888888888 正确验证码: 1234 演示使用 不会真的发送"
-      type="info"
-    />
     <AuthenticationCodeLogin
       ref="codeLoginRef"
       :form-schema="formSchema"

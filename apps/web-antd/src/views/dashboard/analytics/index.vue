@@ -14,42 +14,67 @@ import {
   SvgDownloadIcon,
 } from '@vben/icons';
 
+import { onMounted, ref } from 'vue';
+import { requestClient } from '#/api/request';
+
 import AnalyticsTrends from './analytics-trends.vue';
 import AnalyticsVisitsData from './analytics-visits-data.vue';
 import AnalyticsVisitsSales from './analytics-visits-sales.vue';
 import AnalyticsVisitsSource from './analytics-visits-source.vue';
 import AnalyticsVisits from './analytics-visits.vue';
 
-const overviewItems: AnalysisOverviewItem[] = [
+const overviewItems = ref<AnalysisOverviewItem[]>([
   {
     icon: SvgCardIcon,
     title: '用户量',
     totalTitle: '总用户量',
-    totalValue: 120_000,
-    value: 2000,
+    totalValue: 0,
+    value: 0,
   },
   {
     icon: SvgCakeIcon,
     title: '访问量',
     totalTitle: '总访问量',
-    totalValue: 500_000,
-    value: 20_000,
+    totalValue: 0,
+    value: 0,
   },
   {
     icon: SvgDownloadIcon,
     title: '下载量',
     totalTitle: '总下载量',
-    totalValue: 120_000,
-    value: 8000,
+    totalValue: 0,
+    value: 0,
   },
   {
     icon: SvgBellIcon,
     title: '使用量',
     totalTitle: '总使用量',
-    totalValue: 50_000,
-    value: 5000,
+    totalValue: 0,
+    value: 0,
   },
-];
+]);
+
+onMounted(async () => {
+  try {
+    const res: any = await requestClient.get('/system/index/statistics');
+    const data = res?.data || res || {};
+    if (data) {
+      overviewItems.value[0]!.value = Number(data.userCount) || 0;
+      overviewItems.value[0]!.totalValue = Number(data.totalUserCount) || 0;
+
+      overviewItems.value[1]!.value = Number(data.visitCount) || 0;
+      overviewItems.value[1]!.totalValue = Number(data.totalVisitCount) || 0;
+
+      overviewItems.value[2]!.value = Number(data.downloadCount) || 0;
+      overviewItems.value[2]!.totalValue = Number(data.totalDownloadCount) || 0;
+
+      overviewItems.value[3]!.value = Number(data.usageCount) || 0;
+      overviewItems.value[3]!.totalValue = Number(data.totalUsageCount) || 0;
+    }
+  } catch (error) {
+    console.error('获取 Dashboard 统计数据失败:', error);
+  }
+});
 
 const chartTabs: TabOption[] = [
   {
